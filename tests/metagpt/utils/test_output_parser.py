@@ -18,6 +18,19 @@ def test_parse_blocks():
     assert OutputParser.parse_blocks(test_text) == expected_result
 
 
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("## block1\nThis is block 1.\n## block2", {"block1": "This is block 1.", "block2": ""}),
+        ("## only title", {"only title": ""}),
+        ("## block1\nbody\n## block2:", {"block1": "body", "block2": ""}),
+        ("## \nbody", {"": "body"}),
+    ],
+)
+def test_parse_blocks_title_only(text, expected):
+    assert OutputParser.parse_blocks(text) == expected
+
+
 def test_parse_code():
     test_text = "```python\nprint('Hello, world!')```"
     expected_result = "print('Hello, world!')"
